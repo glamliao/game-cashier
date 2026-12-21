@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>小小收銀員</title>
-<meta name="claude:search" content="給小朋友玩的模擬收銀機遊戲，專為 iPad 橫向設計。可點擊或拖曳商品結帳、套用折扣、用數字鍵盤輸入實付金額並找零，還能拍照新增自己的商品。鈦灰石墨風格的深色金屬質感介面，資料自動存在本機。類似 POS 收銀機或商店扮家家酒遊戲。">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="給小朋友玩的模擬收銀機遊戲，專為 iPad 橫向設計。可點擊或拖曳商品結帳、套用折扣、用數字鍵盤輸入實付金額並找零，還能拍照新增自己的商品。童趣風的粉彩藍天與草地介面，資料自動存在本機。類似 POS 收銀機或商店扮家家酒遊戲。">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
-:root{color-scheme:dark;--bg:#0D0E10;--card:#181A1D;--glass:rgba(24,26,29,.66);--ink:#ECEFF2;--mute:#9AA1AA;--line:rgba(197,202,209,.18);--soft:rgba(197,202,209,.10);--acc:#C5CAD1;--ice:#9DB7CF;--accbg:rgba(157,183,207,.16);--ok:#9DB7CF;--okbg:rgba(157,183,207,.14);--bad:#E39A9A;--badbg:rgba(227,154,154,.14);--warn:rgba(214,176,112,.20);--metal:linear-gradient(180deg,#FFFFFF 0%,#C5CAD1 50%,#6E757E 100%);--metalH:linear-gradient(90deg,#6E757E,#C5CAD1,#FFFFFF);--onMetal:#111315;--num:'Manrope','Noto Sans TC',-apple-system,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#D5EEFF;--card:#fff;--ink:#2B3A67;--mute:#5A6A8C;--line:#DCEBFB;--soft:#EAF4FF;--acc:#2F6FD6;--accbg:#EAF4FF;--ok:#1B7A47;--okbg:#DFF7EA;--bad:#C2334D;--badbg:#FFD0D8;--warn:#FFF1B8;--num:'Baloo 2','Noto Sans TC',-apple-system,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Pro","PingFang TC","Noto Sans TC","Helvetica Neue",sans-serif}
 button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;touch-action:manipulation}
@@ -93,60 +93,130 @@ textarea{width:100%;height:150px;font:12px ui-monospace,monospace;border:1px sol
 .emp button.on{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
 .bar{flex-wrap:wrap;font-size:15px}.bar button{white-space:nowrap}#rev{white-space:nowrap}
 
-/* ===== 風格 B · 鈦灰石墨 ===== */
-html,body{background-color:var(--bg);background-image:radial-gradient(90% 60% at 15% -10%,rgba(214,222,232,.20) 0%,rgba(13,14,16,0) 60%),radial-gradient(70% 50% at 100% 100%,rgba(157,183,207,.10) 0%,rgba(13,14,16,0) 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,rgba(255,255,255,0) 1px 3px);background-attachment:fixed;font-family:"Noto Sans TC",-apple-system,"PingFang TC","Helvetica Neue",sans-serif}
-.panel,.bar{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:18px}
-.panel.over{border-color:var(--ice);box-shadow:0 0 0 3px var(--accbg)}
-.hd{font-family:var(--num);font-weight:600;letter-spacing:.06em}
-.item{background:rgba(197,202,209,.05)}
-.item .pr,.line .un,.disp b,.tot,.clk,.bigclk,.qty span,.cd,.rc .r,.tot .big em,.ckd{font-family:var(--num)}
-.item .pr{font-weight:600;letter-spacing:.02em}
-button.on,.disc button.on,.emp button.on,.hd button.on{background:var(--accbg);border-color:var(--ice);color:var(--ice)}
-.go,.row .pri{background:var(--metal);color:var(--onMetal);border-color:transparent;font-weight:700}
-.go:active,.row .pri:active{background:var(--metal);opacity:.85}
-.pad button{font-family:var(--num);font-weight:300;font-size:30px}
-.pad .bill{font-weight:600;font-size:18px;border:1px solid var(--line)}
-.pad .clr{font-weight:600}
-.disp{background:rgba(0,0,0,.28)}
-.disp b{font-weight:300;font-size:46px;line-height:1.1;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tot{background:rgba(0,0,0,.22)}
-.tot .big{font-weight:600}.tot .big em{font-weight:300;font-size:38px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bigclk{font-weight:300;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
-#wCd,#clClk{-webkit-text-fill-color:initial}
-.clk{font-weight:300;font-size:22px}
-.cd{color:var(--ink);border:1px solid rgba(214,176,112,.45)}
-.cd.urgent{border-color:var(--bad)}
-#msg.bad{color:var(--ink);border:1px solid rgba(214,176,112,.4)}
-.mask{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.box{background:#181A1D;border:1px solid var(--line)}
-.full{background-color:var(--bg);background-image:radial-gradient(90% 60% at 15% -10%,rgba(214,222,232,.20) 0%,rgba(13,14,16,0) 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,rgba(255,255,255,0) 1px 3px)}
-.add{border-color:rgba(197,202,209,.28)}
-.pic{background:rgba(197,202,209,.10)}
-button:active{background:var(--soft)}
-.tiny{color:var(--mute)}
-::placeholder{color:var(--mute)}
-input,textarea{color:var(--ink)}
+/* ===== 童趣風 ===== */
+html,body{background:linear-gradient(180deg,#D5EEFF 0%,#E8F7FF 62%,#E6F8E3 100%);background-attachment:fixed;font-family:"Noto Sans TC",-apple-system,"PingFang TC","Helvetica Neue",sans-serif;color:var(--ink)}
+#scene{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#scene>svg,#scene>div{position:absolute}
+#app{position:relative;z-index:1;padding-bottom:92px}
+button{border:0;background:#fff;box-shadow:0 4px 0 rgba(43,58,103,.12);border-radius:999px;font-weight:700;line-height:1}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(43,58,103,.12);background:#fff}
+.panel{background:#fff;border:0;border-radius:32px;box-shadow:0 8px 0 rgba(43,58,103,.10)}
+.panel.bare{background:none;box-shadow:none}
+.panel.over{box-shadow:0 0 0 4px #5DB8FF,0 8px 0 rgba(43,58,103,.10)}
+.hd{border:0;padding:14px 16px 4px;font-size:21px;font-weight:900}
+.ttl{background:#6EC1FF;border-radius:999px;height:48px;padding:0 24px;display:flex;align-items:center;box-shadow:0 4px 0 rgba(43,58,103,.16)}
+.hd button{height:46px;padding:0 18px;font-size:16px}
+.hd button.on{background:#2F6FD6;color:#fff}
+#clearBtn{background:#FFD0D8;color:#7A1730;box-shadow:0 4px 0 #EBA2B2}
+.item{border:0;border-radius:28px;padding:10px 8px 12px;box-shadow:0 7px 0 rgba(43,58,103,.16);color:var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
+.item .pic{width:84px;height:84px;margin:0 auto;background:none;border-radius:18px}
+.pic svg{width:100%;height:100%}.pic img{border-radius:18px}
+.item .nm{font-weight:900;font-size:19px;max-width:100%}
+.item .pr{background:#fff;color:var(--ink);border-radius:999px;padding:0 16px;height:34px;display:flex;align-items:center;font-family:var(--num);font-weight:800;font-size:22px;margin-top:4px}
+.add{background:rgba(255,255,255,.55);border:3px dashed #fff;box-shadow:none;color:#4A5C88;min-height:150px;font-weight:900;justify-content:center;font-size:18px}
+.add b{width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;line-height:1;font-weight:700}
+.del{width:38px;height:38px;background:#C2334D;color:#fff;border:3px solid #fff;font-size:16px}
+.line{border:0;padding:4px 0;margin-bottom:6px;grid-template-columns:56px 1fr auto}
+.line .pic{width:56px;height:56px;border-radius:18px;background:var(--soft);padding:6px}
+.line .nm{font-weight:900;font-size:18px}.line .un{font-family:var(--num);font-weight:600;font-size:15px;color:var(--mute)}
+.qty{gap:5px}
+.qty button{width:40px;height:40px;font-family:var(--num);font-size:24px;color:var(--ink)}
+.qty button[data-m]{background:#FFD0D8;box-shadow:0 4px 0 #EBA2B2}
+.qty button[data-p]{background:#C9F2A0;box-shadow:0 4px 0 #A5CF72}
+.qty button.x{width:34px;height:34px;background:var(--soft);color:var(--mute);font-size:15px;box-shadow:none}
+.qty span{font-family:var(--num);font-weight:800;font-size:22px;min-width:20px}
+.empty{font-weight:700}
+.disc{border:0;padding:6px 14px}
+.disc button{height:46px;padding:0;background:var(--soft);box-shadow:none;font-size:17px}
+.disc button.on{background:#2F6FD6;color:#fff}
+.tot{margin:6px 14px 14px;border:0;border-radius:26px;background:#DFF7EA;padding:12px 18px}
+.tot div{font-family:var(--num);font-size:16px;color:#3E5B6E;font-weight:600}
+.tot .big{color:var(--ink);align-items:center;margin-top:2px}
+.tot .big span{font-family:'Noto Sans TC',sans-serif;font-size:19px;font-weight:900}
+.tot .big em{font-family:var(--num);font-size:46px;font-weight:800;line-height:1.1;color:var(--ink)}
+.disp{margin:14px 14px 8px;background:var(--soft);border:0;border-radius:22px;padding:10px 18px}
+.disp small{font-weight:700;color:var(--mute)}
+.disp b{font-family:var(--num);font-weight:800;font-size:52px;line-height:1.05;color:var(--ink)}
+#msg{margin:0 14px;border-radius:999px;font-size:15px;font-weight:700}
+#msg.bad{background:#FFF1B8;color:var(--ink)}
+#msg.ok{background:#DFF7EA;color:#14633A;font-size:22px;font-family:var(--num)}
+.pad{gap:10px;padding:8px 14px}
+.pad button{background:#fff;border:2px solid #DCEBFB;box-shadow:0 5px 0 #BCD6F0;border-radius:20px;font-family:var(--num);font-weight:700;font-size:30px;color:var(--ink)}
+.pad button:active{transform:translateY(4px);box-shadow:0 1px 0 #BCD6F0}
+.pad .clr{background:#FFD0D8;border-color:#FFD0D8;box-shadow:0 5px 0 #EBA2B2;font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:19px;color:#7A1730}
+.pad [data-k="⌫"]{background:#FFF1B8;border-color:#FFF1B8;box-shadow:0 5px 0 #E3CD7A}
+.pad .bill{background:#D3F2A8;border-color:#D3F2A8;box-shadow:0 5px 0 #A5CF72;font-size:19px}
+.go{margin:4px 14px 16px;height:64px;padding:0;background:#6BDC8F;color:#0B3A1D;box-shadow:0 6px 0 #3FA864;font-size:24px;font-weight:900}
+.go:active{background:#6BDC8F;transform:translateY(5px);box-shadow:0 1px 0 #3FA864;opacity:1}
+.bar{background:none;border:0;padding:0;gap:12px;border-radius:0}
+.av{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(43,58,103,.12);display:flex;align-items:center;justify-content:center;flex:none}
+#who,.clk,#rev{background:#fff;border-radius:999px;height:58px;padding:0 20px;display:flex;align-items:center;box-shadow:0 4px 0 rgba(43,58,103,.12)}
+#who{font-size:17px;font-weight:900}
+.clk{font-family:var(--num);font-weight:700;font-size:26px}
+#rev{background:#FFE27A;font-size:18px;font-weight:800}
+.bar button{height:58px;padding:0 20px;font-size:17px}
+#outBtn{background:#FFD0D8;color:#7A1730;box-shadow:0 4px 0 #EBA2B2}
+.cd{background:#FFF1B8;border:2px solid #F2C94C;border-radius:999px;height:58px;padding:0 20px;font-family:var(--num);font-size:22px;font-weight:700;color:var(--ink)}
+.cd.show{display:flex;align-items:center}
+.cd.urgent{background:#FFD0D8;color:#7A1730;border-color:#E58A9D}
+.mask{background:rgba(43,58,103,.5)}
+.box{background:#fff;border:0;border-radius:32px;box-shadow:0 10px 0 rgba(43,58,103,.12),0 20px 60px rgba(43,58,103,.25);color:var(--ink)}
+.box h2{font-weight:900}
+.row button{height:56px;padding:0 16px;font-size:18px}
+.row .pri{background:#6BDC8F;color:#0B3A1D;box-shadow:0 5px 0 #3FA864}
+input,textarea{border:2px solid #DCEBFB;border-radius:18px;background:#fff;color:var(--ink);font-size:17px}
+input:focus,textarea:focus{outline:3px solid #5DB8FF;outline-offset:0}
+::placeholder{color:#8A97B3}
+.prev{background:var(--soft)}
+.emp button{height:56px;font-size:20px;padding:0 24px;background:var(--soft);box-shadow:none}
+.emp button.on{background:#2F6FD6;color:#fff}
+.full{background:linear-gradient(180deg,#D5EEFF 0%,#E8F7FF 62%,#E6F8E3 100%)}
+.bigclk{font-family:var(--num);font-weight:700;color:var(--ink)}
+.tiny{background:rgba(255,255,255,.75);color:var(--mute);box-shadow:none;font-size:12px;height:auto;padding:6px 10px;opacity:1}
+#bubble{left:calc(52% + 96px);bottom:22px;background:#fff;border-radius:20px;height:40px;padding:0 18px;display:flex;align-items:center;font-weight:700;font-size:16px;box-shadow:0 4px 0 rgba(43,58,103,.12);white-space:nowrap}
+#bubble::before{content:"";position:absolute;left:-7px;top:14px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+#msg:empty{background:#FFF1B8;color:var(--ink)}
+#msg:empty::before{content:"輸入客人付的錢，再按確認結帳"}
+.ckL{background:var(--soft)!important}.ckQ{background:#FFF1B8!important}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-apple" viewBox="0 0 64 64"><circle cx="32" cy="38" r="21" fill="#F0525F"/><path d="M32 18c0-6 3-9 8-10" stroke="#7A4B2A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="13" rx="8" ry="4.5" fill="#5BBF4A" transform="rotate(-25 43 13)"/><circle cx="24" cy="36" r="2.6" fill="#3B2B2B"/><circle cx="40" cy="36" r="2.6" fill="#3B2B2B"/><path d="M27 43q5 5 10 0" stroke="#3B2B2B" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="19" cy="42" r="3.2" fill="#FF9FA8"/><circle cx="45" cy="42" r="3.2" fill="#FF9FA8"/><path d="M20 28q3-5 8-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></symbol>
+<symbol id="i-milk" viewBox="0 0 64 64"><path d="M18 22L26 8h12l8 14z" fill="#DCEBFB"/><rect x="18" y="22" width="28" height="36" rx="4" fill="#fff"/><rect x="18" y="22" width="28" height="9" fill="#5DB8FF"/><circle cx="26" cy="42" r="2.4" fill="#3B2B2B"/><circle cx="38" cy="42" r="2.4" fill="#3B2B2B"/><path d="M28 48q4 4 8 0" stroke="#3B2B2B" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="22" cy="47" r="2.6" fill="#FF9FA8"/><circle cx="42" cy="47" r="2.6" fill="#FF9FA8"/></symbol>
+<symbol id="i-bread" viewBox="0 0 64 64"><path d="M10 34c0-13 10-19 22-19s22 6 22 19c0 4-2 6-4 6v16H14V40c-2 0-4-2-4-6z" fill="#E8A24A"/><path d="M22 22l4 8M32 20l4 9M42 22l4 8" stroke="#F6D08F" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="43" r="2.5" fill="#3B2B2B"/><circle cx="39" cy="43" r="2.5" fill="#3B2B2B"/><path d="M28 49q4 4 8 0" stroke="#3B2B2B" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="48" r="3" fill="#FF9FA8"/><circle cx="44" cy="48" r="3" fill="#FF9FA8"/></symbol>
+<symbol id="i-ice" viewBox="0 0 64 64"><path d="M21 34h22L32 60z" fill="#E5A25B"/><path d="M26 40l6 14M38 40l-6 14" stroke="#C98543" stroke-width="2"/><circle cx="32" cy="24" r="16" fill="#FF8FB3"/><circle cx="32" cy="8" r="4.5" fill="#E63B5B"/><circle cx="26" cy="24" r="2.5" fill="#3B2B2B"/><circle cx="38" cy="24" r="2.5" fill="#3B2B2B"/><path d="M28 30q4 4 8 0" stroke="#3B2B2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-juice" viewBox="0 0 64 64"><path d="M38 18V9h10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="17" y="18" width="30" height="40" rx="7" fill="#FF9A3C"/><rect x="17" y="46" width="30" height="6" fill="#FFD29B"/><circle cx="26" cy="32" r="2.5" fill="#3B2B2B"/><circle cx="38" cy="32" r="2.5" fill="#3B2B2B"/><path d="M28 38q4 4 8 0" stroke="#3B2B2B" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="22" cy="37" r="2.8" fill="#FFD0A8"/><circle cx="42" cy="37" r="2.8" fill="#FFD0A8"/></symbol>
+<symbol id="i-cookie" viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="#D9A15B"/><circle cx="19" cy="24" r="3.4" fill="#6B3F1D"/><circle cx="45" cy="22" r="3.4" fill="#6B3F1D"/><circle cx="47" cy="43" r="3.4" fill="#6B3F1D"/><circle cx="21" cy="47" r="3.4" fill="#6B3F1D"/><circle cx="26" cy="33" r="2.5" fill="#3B2B2B"/><circle cx="38" cy="33" r="2.5" fill="#3B2B2B"/><path d="M28 39q4 4 8 0" stroke="#3B2B2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-banana" viewBox="0 0 64 64"><path d="M12 16c2 26 20 40 42 32-3 8-14 12-26 8C14 50 6 34 12 16z" fill="#FFD84A"/><path d="M12 16c4-4 7-3 8 1" stroke="#7A5A1E" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="38" r="2.5" fill="#3B2B2B"/><circle cx="35" cy="45" r="2.5" fill="#3B2B2B"/><path d="M26 47q3 3 6 1" stroke="#3B2B2B" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-choc" viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="46" rx="6" fill="#7A4A2B"/><rect x="14" y="14" width="36" height="12" rx="6" fill="#DDE2EA"/><circle cx="25" cy="39" r="2.5" fill="#fff"/><circle cx="39" cy="39" r="2.5" fill="#fff"/><path d="M28 46q4 4 8 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="45" r="2.8" fill="#C77A5A"/><circle cx="44" cy="45" r="2.8" fill="#C77A5A"/></symbol>
+<symbol id="i-chick" viewBox="0 0 100 100"><ellipse cx="18" cy="64" rx="8" ry="14" fill="#FFC21F"/><ellipse cx="82" cy="64" rx="8" ry="14" fill="#FFC21F"/><path d="M38 88v8M62 88v8" stroke="#FF9A3C" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="34" ry="30" fill="#FFD84A"/><path d="M44 56h12l-6 9z" fill="#FF8A2B"/><circle cx="37" cy="49" r="4.5" fill="#2B3A67"/><circle cx="63" cy="49" r="4.5" fill="#2B3A67"/><circle cx="38.5" cy="47.5" r="1.5" fill="#fff"/><circle cx="64.5" cy="47.5" r="1.5" fill="#fff"/><circle cx="27" cy="60" r="5" fill="#FF9FA8"/><circle cx="73" cy="60" r="5" fill="#FF9FA8"/><path d="M24 38c3-18 49-18 52 0z" fill="#3FCFB4"/><rect x="19" y="36" width="62" height="6" rx="3" fill="#2AA68E"/></symbol>
+</defs></svg>
+<div id="scene" aria-hidden="true">
+<svg width="170" height="70" viewBox="0 0 170 70" style="left:12%;top:-14px;opacity:.9"><g fill="#fff"><circle cx="50" cy="38" r="28"/><circle cx="88" cy="28" r="26"/><circle cx="122" cy="40" r="24"/><rect x="22" y="38" width="126" height="26" rx="13"/></g></svg>
+<svg width="150" height="64" viewBox="0 0 170 70" style="left:74%;top:0;opacity:.75"><g fill="#fff"><circle cx="50" cy="38" r="28"/><circle cx="88" cy="28" r="26"/><circle cx="122" cy="40" r="24"/><rect x="22" y="38" width="126" height="26" rx="13"/></g></svg>
+<svg viewBox="0 0 1180 110" preserveAspectRatio="xMidYMax slice" style="left:0;bottom:0;width:100%;height:110px"><path d="M0 44C150 14 300 34 450 44S800 24 1000 38s150-4 180-8V110H0Z" fill="#C4EC96"/><path d="M0 76C200 60 400 86 600 74S1000 64 1180 78V110H0Z" fill="#A8DD72"/><g fill="#8FD07A"><path d="M60 48l22-36 22 36z"/><path d="M96 52l14-24 14 24z"/><path d="M1060 46l22-36 22 36z"/><path d="M1100 50l14-22 14 22z"/></g><g fill="#fff"><circle cx="300" cy="82" r="5"/><circle cx="880" cy="86" r="5"/><circle cx="500" cy="90" r="4"/></g><g fill="#FF9DB1"><circle cx="340" cy="88" r="4"/><circle cx="940" cy="82" r="4"/></g></svg>
+<svg width="84" height="84" style="left:52%;bottom:4px"><use href="#i-chick"/></svg>
+<div id="bubble">今天也要加油喔！</div>
+</div>
 <div id="app">
-  <div class="bar"><span id="who">👤 尚未打卡</span><span id="rev"></span><span class="sp"></span><button id="stBtn">📊 紀錄</button><button id="ckBtn">🕐 時鐘</button><span class="cd" id="cd"></span><span class="clk" id="clk"></span><button id="outBtn">🚪 下班打卡</button></div>
-  <section class="panel">
-    <div class="hd">🛍️ 商品貨架<span class="sp"></span><button id="editBtn">✏️ 編輯</button></div>
+  <div class="bar"><span class="av"><svg width="46" height="46"><use href="#i-chick"/></svg></span><span id="who">尚未打卡</span><span id="rev"></span><span class="sp"></span><button id="stBtn">紀錄</button><button id="ckBtn">時鐘</button><span class="cd" id="cd"></span><span class="clk" id="clk"></span><button id="outBtn">下班打卡</button></div>
+  <section class="panel bare">
+    <div class="hd"><span class="ttl">商品貨架</span><span class="sp"></span><button id="editBtn">編輯</button></div>
     <div class="scroll"><div id="shelf"></div></div>
   </section>
   <section class="panel" id="cartPanel">
-    <div class="hd">🧾 購物明細<span class="sp"></span><button id="clearBtn">🗑 清空重來</button></div>
+    <div class="hd"><span class="ttl">購物明細</span><span class="sp"></span><button id="clearBtn">清空重來</button></div>
     <div class="scroll" id="cart"></div>
     <div class="disc" id="disc"></div>
     <div class="tot" id="tot"></div>
   </section>
   <section class="panel">
-    <div class="hd">💰 收銀機</div>
+    <div class="hd"><span class="ttl">收銀機</span></div>
     <div class="disp"><small>客人實付金額</small><b id="paid">$0</b></div>
     <div id="msg"></div>
     <div class="pad" id="pad"></div>
-    <button class="go" id="goBtn">✅ 確認結帳</button>
+    <button class="go" id="goBtn">確認結帳</button>
   </section>
 </div>
 <button class="tiny" id="bkBtn">資料備份</button>
@@ -154,7 +224,7 @@ input,textarea{color:var(--ink)}
 <div class="mask" id="mAdd"><div class="box">
   <h2>＋ 新增商品</h2>
   <div class="prev" id="prev">🛒</div>
-  <div class="row" style="margin-top:0"><button id="camBtn">📷 拍照</button><button id="galBtn">🖼 相簿</button></div>
+  <div class="row" style="margin-top:0"><button id="camBtn">拍照</button><button id="galBtn">相簿</button></div>
   <input type="file" accept="image/*" capture="environment" id="fCam" hidden>
   <input type="file" accept="image/*" id="fGal" hidden>
   <label>商品名稱</label><input id="nName" maxlength="12" placeholder="例如：巧克力">
@@ -164,7 +234,7 @@ input,textarea{color:var(--ink)}
 
 <div class="mask" id="mRc"><div class="box">
   <div class="rc" id="rc"></div>
-  <div class="row"><button class="pri" id="nextBtn">👋 下一位客人</button></div>
+  <div class="row"><button class="pri" id="nextBtn">下一位客人</button></div>
 </div></div>
 
 <div class="mask" id="mBk"><div class="box">
@@ -181,19 +251,19 @@ input,textarea{color:var(--ink)}
   <h2 style="margin-top:18px">你是哪一位員工？</h2>
   <div class="emp" id="emp"></div>
   <input id="eName" maxlength="8" placeholder="新員工請輸入名字">
-  <div class="row"><button class="pri" id="inBtn">🕒 打卡上班</button></div>
+  <div class="row"><button class="pri" id="inBtn">打卡上班</button></div>
   <div id="inNote" style="margin-top:10px;color:var(--mute);font-size:14px"></div>
 </div></div></div>
 <div class="mask" id="mStat"><div class="box" id="stBox" style="width:min(560px,100%)"></div></div>
-<div class="mask" id="mClock"><div class="box" style="text-align:center"><h2>🕐 時鐘教室</h2><div id="ckModal"></div><div class="row"><button id="ckClose">關閉</button></div></div></div>
+<div class="mask" id="mClock"><div class="box" style="text-align:center"><h2>時鐘教室</h2><div id="ckModal"></div><div class="row"><button id="ckClose">關閉</button></div></div></div>
 <div class="mask" id="mWarn" style="z-index:150"><div class="box" style="text-align:center">
-  <div style="font-size:64px">⏰</div><h2 id="wTitle">再 10 分鐘就要打烊囉！</h2>
+  <svg width="96" height="96" aria-hidden="true"><use href="#i-chick"/></svg><h2 id="wTitle">再 10 分鐘就要打烊囉！</h2>
   <p style="color:var(--mute)">可以先把手上的客人服務完，等一下就要下班休息了。</p>
   <div class="bigclk" id="wCd" style="font-size:56px;color:var(--bad)"></div>
   <div class="row"><button class="pri" id="wOk">知道了，繼續營業</button></div>
 </div></div>
 <div class="full" id="sClosed" style="z-index:300"><div class="box">
-  <div style="font-size:72px">🌙</div><h2>商店已打烊</h2><p id="clText" style="line-height:1.7"></p><div class="bigclk" id="clClk" style="font-size:48px"></div>
+  <svg width="96" height="96" aria-hidden="true"><use href="#i-chick"/></svg><h2>商店已打烊</h2><p id="clText" style="line-height:1.7"></p><div class="bigclk" id="clClk" style="font-size:48px"></div>
 </div></div>
 <script>
 (function(){
@@ -204,7 +274,10 @@ var $=function(i){return document.getElementById(i)};
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.length)return d}catch(e){}return DEF.slice()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(products))}catch(e){toast('儲存空間不足，新資料可能不會保留')}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function pic(p){return p.img?'<img src="'+p.img+'" alt="">':p.emoji||'🛒'}
+var ICON={d0:'i-apple',d1:'i-milk',d2:'i-bread',d3:'i-ice',d4:'i-juice',d5:'i-cookie',d6:'i-banana',d7:'i-choc'};
+var PAL=['#FF9DB1','#6EC1FF','#B7E05A','#FFD34D','#5ED8BE','#B7A8F5','#FFB267','#8FDDF2'];
+function tc(id){var m=/^d(\d)$/.exec(id);if(m)return PAL[+m[1]];var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
+function pic(p){return p.img?'<img src="'+p.img+'" alt="">':ICON[p.id]?'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#'+ICON[p.id]+'"/></svg>':p.emoji||'🛒'}
 function find(id){return products.filter(function(p){return p.id===id})[0]}
 
 /* ---------- audio ---------- */
@@ -220,7 +293,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});
 
 /* ---------- shelf + drag ---------- */
 function renderShelf(){
-  var h=products.map(function(p){return '<div class="item" data-id="'+p.id+'">'+(edit&&p.custom?'<button class="del" data-del="'+p.id+'">✕</button>':'')+'<div class="pic">'+pic(p)+'</div><div class="nm">'+esc(p.name)+'</div><span class="pr">$'+p.price+'</span></div>'}).join('');
+  var h=products.map(function(p){return '<div class="item" data-id="'+p.id+'" style="background:'+tc(p.id)+'">'+(edit&&p.custom?'<button class="del" data-del="'+p.id+'">✕</button>':'')+'<div class="pic">'+pic(p)+'</div><div class="nm">'+esc(p.name)+'</div><span class="pr">$'+p.price+'</span></div>'}).join('');
   h+='<button class="item add" id="addTile"><b>＋</b>新增商品</button>';
   $('shelf').innerHTML=h;
   $('addTile').onclick=openAdd;
@@ -272,7 +345,7 @@ function calc(){var sub=0,off=0;Object.keys(cart).forEach(function(id){var p=fin
   if(disc==='90')off=Math.round(sub*.1);if(disc==='80')off=Math.round(sub*.2);return{sub:sub,off:off,total:sub-off}}
 function renderCart(){
   var ids=Object.keys(cart).filter(function(i){return find(i)});
-  $('cart').innerHTML=ids.length?ids.map(function(id){var p=find(id);return '<div class="line"><div class="pic">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="un">$'+p.price+' × '+cart[id]+' = $'+p.price*cart[id]+'</div></div><div class="qty"><button data-m="'+id+'">−</button><span>'+cart[id]+'</span><button data-p="'+id+'">＋</button><button class="x" data-x="'+id+'">✕</button></div></div>'}).join(''):'<div class="empty">👈 點一下商品<br>或把商品拖到這裡</div>';
+  $('cart').innerHTML=ids.length?ids.map(function(id){var p=find(id);return '<div class="line"><div class="pic" style="background:'+tc(id)+'">'+pic(p)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="un">$'+p.price+' × '+cart[id]+' = $'+p.price*cart[id]+'</div></div><div class="qty"><button data-m="'+id+'">−</button><span>'+cart[id]+'</span><button data-p="'+id+'">＋</button><button class="x" data-x="'+id+'">✕</button></div></div>'}).join(''):'<div class="empty">點一下商品<br>或把商品拖到這裡</div>';
   var ds=[['none','無折扣（原價）'],['90','打 9 折'],['80','打 8 折'],['bogo','買一送一']];
   $('disc').innerHTML=ds.map(function(d){return '<button data-d="'+d[0]+'" class="'+(disc===d[0]?'on':'')+'">'+d[1]+'</button>'}).join('');
   var c=calc();
@@ -282,7 +355,7 @@ $('cart').addEventListener('click',function(e){var b=e.target.closest('button');
   var d=b.dataset;if(d.p)cart[d.p]++;if(d.m){cart[d.m]--;if(cart[d.m]<=0)delete cart[d.m]}if(d.x)delete cart[d.x];sKey();clearMsg();renderCart()});
 $('disc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;disc=b.dataset.d;sKey();clearMsg();renderCart()});
 $('clearBtn').onclick=function(){cart={};disc='none';paid='';sBad();clearMsg();renderCart();renderPaid()};
-$('editBtn').onclick=function(){edit=!edit;this.classList.toggle('on',edit);this.textContent=edit?'✅ 完成':'✏️ 編輯';renderShelf()};
+$('editBtn').onclick=function(){edit=!edit;this.classList.toggle('on',edit);this.textContent=edit?'完成':'編輯';renderShelf()};
 
 /* ---------- keypad ---------- */
 var keys=['7','8','9','4','5','6','1','2','3','C','0','⌫'];
@@ -293,20 +366,20 @@ $('pad').addEventListener('click',function(e){var b=e.target.closest('button');i
   else if(paid.length<6)paid=(paid+d.k).replace(/^0+(?=\d)/,'');
   renderPaid()});
 function renderPaid(){$('paid').textContent='$'+(paid||0)}
-function clearMsg(){$('msg').className='';$('msg').textContent=''}
-function say(t,c){$('msg').className=c;$('msg').textContent=t}
+function clearMsg(){$('msg').className='';$('msg').textContent='';$('bubble').textContent='今天也要加油喔！'}
+function say(t,c){$('msg').className=c;$('msg').textContent=t;$('bubble').textContent=c==='ok'?'謝謝光臨！':'再檢查一下喔～'}
 function toast(t){say(t,'bad')}
 
 $('goBtn').onclick=function(){
   var c=calc();
-  if(!c.sub){sBad();say('🛒 還沒有選商品喔！','bad');return}
+  if(!c.sub){sBad();say('還沒有選商品喔！','bad');return}
   var p=+paid||0;
-  if(p<c.total){sBad();say('💸 還差 $'+(c.total-p)+' 喔，請客人再給一點！','bad');return}
+  if(p<c.total){sBad();say('還差 $'+(c.total-p)+' 喔，請客人再給一點！','bad');return}
   var chg=p-c.total;sDing();say('找零 $'+chg,'ok');sale(c.total,c.off);
   var ids=Object.keys(cart).filter(find),n=new Date();
   var rows=ids.map(function(id){var q=find(id);return '<div class="r"><span>'+esc(q.name)+' ×'+cart[id]+'</span><span>$'+q.price*cart[id]+'</span></div>'}).join('');
   var dn={none:'無折扣','90':'9 折','80':'8 折',bogo:'買一送一'}[disc];
-  $('rc').innerHTML='<h3>🏪 小小商店</h3><div class="c">'+n.toLocaleString('zh-TW')+'<br>收銀員：'+esc(shift?shift.name:'—')+'<br>單號 No.'+String(n.getTime()).slice(-6)+'</div><hr>'+rows+'<hr><div class="r"><span>小計</span><span>$'+c.sub+'</span></div><div class="r"><span>折扣（'+dn+'）</span><span>− $'+c.off+'</span></div><div class="r t"><span>應收</span><span>$'+c.total+'</span></div><div class="r"><span>實付</span><span>$'+p+'</span></div><div class="r chg"><span>找零</span><span>$'+chg+'</span></div><hr><div class="c">謝謝光臨，歡迎再來！😊</div>';
+  $('rc').innerHTML='<h3>小小商店</h3><div class="c">'+n.toLocaleString('zh-TW')+'<br>收銀員：'+esc(shift?shift.name:'—')+'<br>單號 No.'+String(n.getTime()).slice(-6)+'</div><hr>'+rows+'<hr><div class="r"><span>小計</span><span>$'+c.sub+'</span></div><div class="r"><span>折扣（'+dn+'）</span><span>− $'+c.off+'</span></div><div class="r t"><span>應收</span><span>$'+c.total+'</span></div><div class="r"><span>實付</span><span>$'+p+'</span></div><div class="r chg"><span>找零</span><span>$'+chg+'</span></div><hr><div class="c">謝謝光臨，歡迎再來！😊</div>';
   $('mRc').classList.add('show');
 };
 $('nextBtn').onclick=function(){$('mRc').classList.remove('show');cart={};disc='none';paid='';clearMsg();renderCart();renderPaid()};
@@ -354,8 +427,8 @@ function p2(n){return n<10?'0'+n:''+n}
 function hm(d){return p2(d.getHours())+':'+p2(d.getMinutes())}
 function hms(d){return hm(d)+':'+p2(d.getSeconds())}
 function closeAt(now){var c=new Date(now);c.setHours(CLOSE_H,CLOSE_M,0,0);return c}
-function who(){$('who').textContent=shift?'👤 '+shift.name+'　上班 '+hm(new Date(shift.in)):'👤 尚未打卡'}
-function renderEmp(){$('emp').innerHTML=emps.map(function(n){return '<button data-n="'+esc(n)+'" class="'+(pick===n?'on':'')+'">👤 '+esc(n)+'</button>'}).join('')}
+function who(){$('who').textContent=shift?''+shift.name+'　上班 '+hm(new Date(shift.in)):'尚未打卡'}
+function renderEmp(){$('emp').innerHTML=emps.map(function(n){return '<button data-n="'+esc(n)+'" class="'+(pick===n?'on':'')+'">'+esc(n)+'</button>'}).join('')}
 function lock(){
   if(D){clearTimeout(D.t);if(D.g)D.g.remove();D=null}
   ['mRc','mAdd','mBk','mWarn'].forEach(function(i){$(i).classList.remove('show')});
@@ -368,7 +441,7 @@ function clockOut(){
 }
 function tick(){
   var now=new Date(),t=hms(now);
-  $('clk').textContent='🕒 '+t;$('inClk').textContent=t;$('clClk').textContent=t;
+  $('clk').textContent=''+t;$('inClk').textContent=t;$('clClk').textContent=t;
   $('inDate').textContent=now.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
   if(now>=closeAt(now)||now.getHours()<OPEN_H){
     if(shift)clockOut();
@@ -385,7 +458,7 @@ function tick(){
   if(left>WARN_MIN*60){$('cd').className='cd';return}
   var mm=p2(Math.floor(left/60))+':'+p2(left%60);
   $('cd').className='cd show'+(left<=60?' urgent':'');
-  $('cd').textContent='⏳ 打烊倒數 '+mm;
+  $('cd').textContent='打烊倒數 '+mm;
   [WARN_MIN*60,300,60].forEach(function(th){
     if(left<=th&&!wl[th]){wl[th]=true;
       if(th===WARN_MIN*60){$('wTitle').textContent='再 '+Math.ceil(left/60)+' 分鐘就要打烊囉！';$('mWarn').classList.add('show')}
@@ -413,7 +486,7 @@ function makeClock(el,w){
   function $q(s){return el.querySelector(s)}
   for(i=1;i<=12;i++){a=i*Math.PI/6;nums+=`<text x='${(Math.sin(a)*112).toFixed(1)}' y='${(-Math.cos(a)*112+9).toFixed(1)}' text-anchor='middle' style='fill:var(--ink);font-size:26px;font-weight:700'>${i}</text>`}
   for(i=0;i<60;i++){a=i*Math.PI/30;var r1=i%5?136:128;ticks+=`<line x1='${(Math.sin(a)*r1).toFixed(1)}' y1='${(-Math.cos(a)*r1).toFixed(1)}' x2='${(Math.sin(a)*143).toFixed(1)}' y2='${(-Math.cos(a)*143).toFixed(1)}' style='stroke:var(--mute);stroke-width:${i%5?1:3}'/>`}
-  el.innerHTML=`<svg viewBox='-150 -150 300 300' style='width:100%;max-width:${w||320}px;display:block;margin:0 auto;touch-action:none'><circle r='147' style='fill:var(--card);stroke:var(--line);stroke-width:3'/>${ticks}${nums}<g class='hh'><line y2='-70' style='stroke:var(--acc);stroke-width:12;stroke-linecap:round'/><circle cy='-70' r='16' style='fill:var(--acc);fill-opacity:.25'/></g><g class='mh'><line y2='-110' style='stroke:var(--bad);stroke-width:7;stroke-linecap:round'/><circle cy='-110' r='16' style='fill:var(--bad);fill-opacity:.25'/></g><circle r='9' style='fill:var(--ink)'/></svg><div class='ckt' style='font-size:28px;font-weight:800;text-align:center;margin-top:6px'></div><div class='ckd' style='text-align:center;color:var(--mute);font-variant-numeric:tabular-nums'></div><div class='cke' style='background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:15px;line-height:1.6;min-height:72px;text-align:left'></div><div class='ckq' style='min-height:24px;font-weight:700;text-align:center'></div><div class='row' style='margin-top:6px'><button class='ckL'>🔄 回到現在</button><button class='ckQ'>🎯 小挑戰</button></div>`;
+  el.innerHTML=`<svg viewBox='-150 -150 300 300' style='width:100%;max-width:${w||320}px;display:block;margin:0 auto;touch-action:none'><circle r='147' style='fill:var(--card);stroke:var(--line);stroke-width:3'/>${ticks}${nums}<g class='hh'><line y2='-70' style='stroke:var(--acc);stroke-width:12;stroke-linecap:round'/><circle cy='-70' r='16' style='fill:var(--acc);fill-opacity:.25'/></g><g class='mh'><line y2='-110' style='stroke:var(--bad);stroke-width:7;stroke-linecap:round'/><circle cy='-110' r='16' style='fill:var(--bad);fill-opacity:.25'/></g><circle r='9' style='fill:var(--ink)'/></svg><div class='ckt' style='font-size:28px;font-weight:800;text-align:center;margin-top:6px'></div><div class='ckd' style='text-align:center;color:var(--mute);font-variant-numeric:tabular-nums'></div><div class='cke' style='background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:15px;line-height:1.6;min-height:72px;text-align:left'></div><div class='ckq' style='min-height:24px;font-weight:700;text-align:center'></div><div class='row' style='margin-top:6px'><button class='ckL'>回到現在</button><button class='ckQ'>小挑戰</button></div>`;
   var svg=$q('svg'),q=$q('.ckq'),dflt='拖拖看長針（紅）和短針（藍），認識時間！';
   q.textContent=dflt;
   function draw(){
@@ -434,7 +507,7 @@ function makeClock(el,w){
   }
   function up(){
     if(!drag)return;drag=null;
-    if(target&&t%720===(target.h%12)*60+target.m){target=null;q.textContent='🎉 答對了！你把時鐘撥對了！';sDing()}
+    if(target&&t%720===(target.h%12)*60+target.m){target=null;q.textContent='答對了！你把時鐘撥對了！';sDing()}
   }
   svg.addEventListener('pointerdown',function(e){
     ac();var p=pos(e),m=(t%60)*Math.PI/30,h=(t%720)*Math.PI/360;
@@ -446,7 +519,7 @@ function makeClock(el,w){
   $q('.ckL').onclick=function(){live=true;target=null;q.textContent=dflt;sKey();api.tick(new Date())};
   $q('.ckQ').onclick=function(){
     target={h:1+Math.floor(Math.random()*12),m:5*Math.floor(Math.random()*12)};live=false;t=(target.h===6?9:6)*60;sKey();draw();
-    q.textContent='🎯 請把時鐘撥到 '+target.h+' 點'+(target.m?' '+target.m+' 分':' 整');
+    q.textContent='請把時鐘撥到 '+target.h+' 點'+(target.m?' '+target.m+' 分':' 整');
   };
   var n0=new Date();t=n0.getHours()*60+n0.getMinutes();draw();
   return api;
@@ -461,9 +534,9 @@ function sale(total,off){
   a.push({t:Date.now(),emp:shift?shift.name:'—',total:total,off:off,n:n});ss(AK,a.slice(-1000));extras();
 }
 function extras(){
-  $('who').textContent=shift?'👤 '+shift.name+'・已上班 '+dur(Date.now()-shift.in):'👤 尚未打卡';
+  $('who').textContent=shift?''+shift.name+'・已上班 '+dur(Date.now()-shift.in):'尚未打卡';
   var tot=0;todaySales().forEach(function(s){tot+=s.total});
-  $('rev').textContent='💰 今日營業額 $'+tot;
+  $('rev').textContent='今日營業額 $'+tot;
   var now=new Date();clocks.forEach(function(c){c.tick(now)});
 }
 function who(){extras()}
@@ -479,7 +552,7 @@ function showStats(){
   S.forEach(function(s){var r=row(s.emp);r.rev+=s.total;r.cnt++});
   names=Object.keys(per);
   var card=function(a,b){return `<div style='flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center'><div style='color:var(--mute);font-size:13px'>${a}</div><div style='font-size:24px;font-weight:800'>${b}</div></div>`};
-  var h=`<h2>📊 今日紀錄</h2><div style='display:flex;gap:8px;margin-bottom:12px'>${card('今日營業額','$'+tot)}${card('訂單',S.length+' 筆')}${card('平均每筆',S.length?'$'+Math.round(tot/S.length):'—')}</div>`;
+  var h=`<h2>今日紀錄</h2><div style='display:flex;gap:8px;margin-bottom:12px'>${card('今日營業額','$'+tot)}${card('訂單',S.length+' 筆')}${card('平均每筆',S.length?'$'+Math.round(tot/S.length):'—')}</div>`;
   if(!names.length)h+=`<div class='empty'>今天還沒有紀錄喔</div>`;
   else{
     h+=`<table style='width:100%;border-collapse:collapse;font-size:15px'><tr style='color:var(--mute);text-align:left'><th style='padding:6px'>員工</th><th>上班多久</th><th>營業額</th><th>筆數</th></tr>`+names.map(function(n){var r=per[n];return `<tr style='border-top:1px solid var(--line)'><td style='padding:8px 6px;font-weight:700'>${esc(n)}</td><td>${dm(r.ms)}</td><td>$${r.rev}</td><td>${r.cnt}</td></tr>`}).join('')+`</table>`;
@@ -493,7 +566,7 @@ var clocks=[makeClock($('ckIn'),250),makeClock($('ckModal'),320)];
 $('ckBtn').onclick=function(){$('mClock').classList.add('show');sKey()};
 $('ckClose').onclick=function(){$('mClock').classList.remove('show')};
 $('stBtn').onclick=function(){sKey();showStats()};
-$('outBtn').textContent='🚪 下班';
+$('outBtn').textContent='下班';
 setInterval(extras,1000);
 renderEmp();who();tick();setInterval(tick,1000);
 })();
