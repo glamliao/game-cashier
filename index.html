@@ -289,6 +289,7 @@ input:focus,textarea:focus{outline:3px solid #5DB8FF;outline-offset:0}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1.04,.94)}45%{transform:translateY(-14px) scale(.97,1.04)}}
 @keyframes shd{0%,100%{transform:scale(1)}45%{transform:scale(.8)}}
 @keyframes awave{from{transform:rotate(2deg)}to{transform:rotate(40deg)}}
+.cl{font-size:calc(1em - 5pt);font-weight:800}
 </style>
 </head>
 <body>
@@ -501,7 +502,7 @@ $('goBtn').onclick=function(){
   if(!c.sub){sBad();say('還沒有選商品喔！','bad');return}
   var p=+paid||0;
   if(p<c.total){sBad();say('還差 $'+(c.total-p)+' 喔，請客人再給一點！','bad');return}
-  var chg=p-c.total;sDing();say('找零 $'+chg,'ok');sale(c.total,c.off);
+  var chg=p-c.total;sDing();say('找零 $'+chg,'ok');$('msg').innerHTML='<span class="cl">找零</span> $'+chg;sale(c.total,c.off);
   var ids=Object.keys(cart).filter(find),n=new Date();
   var rows=ids.map(function(id){var q=find(id);return '<div class="r"><span>'+esc(q.name)+' ×'+cart[id]+'</span><span>$'+q.price*cart[id]+'</span></div>'}).join('');
   var dn={none:'無折扣','90':'9 折','80':'8 折',bogo:'買一送一'}[disc];
